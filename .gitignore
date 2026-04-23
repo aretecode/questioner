@@ -1,0 +1,32 @@
+widget-build/
+src/generated/widget-html.generated.ts
+src/generated/widget-html.generated.mjs
+node_modules/
+.vercel
+debug/questioner-preview.html
+debug/questioner-preview-delayed.html
+debug/questioner-preview-dark.html
+debug/homepage-previews/
+output/playwright/screenshots/
+.codex/config.toml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+
+# OS files
+.DS_Store
+**/.DS_Store
+
+# Build and package artifacts
+dist/
+build/
+out/
+coverage/
+.next/
+.turbo/
+.cache/
+.vite/
+*.tsbuildinfo

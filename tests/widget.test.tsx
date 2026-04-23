@@ -1,0 +1,558 @@
+// @vitest-environment happy-dom
+
+import "@testing-library/jest-dom/vitest";
+
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import {
+  buildPresentQuestionnaireResult,
+  buildSubmitQuestionnaireResult,
+  createQuestionnaireToken,
+  prepareQuestionnaire,
+} from "../src/questionnaire-domain";
+import { QuestionerWidgetApp } from "../src/widget/QuestionerWidgetApp";
+
+const SECRET = "widget-secret";
+
+function createQuestionnaireInput(revision) {
+  return {
+    questionnaireId: "delivery-scope",
+    revision,
+    title: "Planning pass",
+    intro:
+      'Answer the questionnaire inline. Use the last "Other" option when you need to type your own answer.',
+    submitLabel: "Continue",
+    dismissLabel: "Dismiss",
+    questions: [
+      {
+        id: "core_deliverable",
+        prompt: "What should this planning pass treat as the core deliverable?",
+        subprompt: "Pick the closest fit.",
+        required: true,
+        allowCustom: true,
+        customLabel: "Other",
+        customPlaceholder: "Describe your choice",
+        options: [
+          {
+            id: "core_importer",
+            label: "Core importer",
+            description: "Importer only.",
+            recommended: true,
+          },
+          {
+            id: "breeder_intake",
+            label: "Importer + breeder intake",
+            description: "Importer and breeder intake.",
+          },
+        ],
+      },
+      {
+        id: "timeline",
+        prompt: "What time horizon should this plan optimize for?",
+        required: true,
+        allowCustom: false,
+        options: [
+          {
+            id: "two_weeks",
+            label: "2 weeks",
+            description: "Fastest possible milestone.",
+          },
+          {
+            id: "one_month",
+            label: "1 month",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+function createRuntimeStub({
+  initialToolResult,
+  widgetState = null,
+  callToolImpl,
+} = {}) {
+  let listener = () => undefined;
+
+  return {
+    initialize: vi.fn(async () => undefined),
+    getInitialToolResult: vi.fn(() => initialToolResult ?? null),
+    getPersistedWidgetState: vi.fn(() => widgetState),
+    persistWidgetState: vi.fn(),
+    callTool: vi.fn(callToolImpl ?? (async () => null)),
+    sendFollowUpMessage: vi.fn(async () => undefined),
+    notifyIntrinsicHeight: vi.fn(),
+    requestClose: vi.fn(),
+    subscribeToToolResults: vi.fn((nextListener) => {
+      listener = nextListener;
+      return () => {
+        listener = () => undefined;
+      };
+    }),
+    emitToolResult(nextToolResult) {
+      listener({ result: nextToolResult });
+    },
+  };
+}
+
+afterEach(() => {
+  cleanup();
+});
+
+describe("questionnaire widget", () => {
+  it("shows a structured loading skeleton before the questionnaire result arrives", async () => {
+    let resolveInitialize: (() => void) | undefined;
+    const runtime = createRuntimeStub();
+    runtime.initialize = vi.fn(
+      () =>
+        new Promise((resolve) => {
+          resolveInitialize = resolve;
+        }),
+    );
+    runtime.getInitialToolResult = vi.fn(() =>
+      buildPresentQuestionnaireResult(createQuestionnaireInput("loading-v1"), {
+        secret: SECRET,
+      }),
+    );
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={null}
+        hostWindow={window}
+      />,
+    );
+
+    expect(screen.getByTestId("questionnaire-loading")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("questionnaire-loading-indicator"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("questionnaire-loading-progress"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("questionnaire-loading-skeleton"),
+    ).toBeInTheDocument();
+
+    await act(async () => {
+      resolveInitialize();
+    });
+
+    await screen.findByTestId("questionnaire-progress");
+    expect(screen.queryByTestId("questionnaire-loading")).toBeNull();
+  });
+
+  it("renders one question at a time and preserves answers across navigation", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v1"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    await screen.findByTestId("questionnaire-progress");
+    expect(
+      screen.queryByText(
+        'Answer the questionnaire inline. Use the last "Other" option when you need to type your own answer.',
+      ),
+    ).toBeNull();
+    expect(screen.queryByText("Pick the closest fit.")).toBeNull();
+    expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+      "1 of 2",
+    );
+    await user.click(
+      screen.getByTestId("option-button-core_deliverable-core_importer"),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+        "2 of 2",
+      );
+    });
+    await user.click(screen.getByTestId("questionnaire-previous"));
+    expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+      "1 of 2",
+    );
+    expect(
+      screen.getByTestId("option-row-core_deliverable-core_importer"),
+    ).toHaveAttribute("data-selected", "true");
+  });
+
+  it("reveals the custom input, submits normalized answers, and sends a follow-up prompt", async () => {
+    const prepared = prepareQuestionnaire(createQuestionnaireInput("v2"));
+    const questionnaireToken = createQuestionnaireToken(
+      prepared.questionnaire,
+      SECRET,
+    );
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v2"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({
+      initialToolResult: presentation,
+      callToolImpl: async (toolName, args) => {
+        expect(toolName).toBe("submit_questionnaire_answers");
+        expect(args.questionnaireToken).toBe(questionnaireToken);
+        return buildSubmitQuestionnaireResult(args, { secret: SECRET });
+      },
+    });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    await user.type(
+      screen.getByTestId("custom-input-core_deliverable"),
+      "Pilot launch{Enter}",
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+        "2 of 2",
+      );
+    });
+    await user.click(screen.getByTestId("option-button-timeline-two_weeks"));
+
+    expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+      "2 of 2",
+    );
+    expect(screen.getByTestId("questionnaire-primary")).toHaveTextContent(
+      "Submit",
+    );
+    await user.click(screen.getByTestId("questionnaire-primary"));
+
+    await waitFor(() => {
+      expect(runtime.callTool).toHaveBeenCalledTimes(1);
+      expect(runtime.sendFollowUpMessage).toHaveBeenCalledTimes(1);
+    });
+    expect(
+      screen.getByTestId("questionnaire-submitted-summary"),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("questionnaire-status")).toHaveTextContent(
+      "questionnaire answers captured.",
+    );
+    expect(screen.queryByTestId("questionnaire-primary")).toBeNull();
+
+    await user.click(screen.getByTestId("questionnaire-show-answers"));
+    expect(screen.getByTestId("questionnaire-review")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("questionnaire-review-answer-core_deliverable"),
+    ).toHaveTextContent("Pilot launch");
+    expect(
+      screen.getByTestId("questionnaire-review-answer-timeline"),
+    ).toHaveTextContent("2 weeks");
+    expect(screen.queryByTestId("questionnaire-primary")).toBeNull();
+  });
+
+  it("opens and closes tooltips", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v3"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    await user.hover(
+      screen.getByTestId("tooltip-button-core_deliverable-core_importer"),
+    );
+    expect(
+      await screen.findByTestId("questionnaire-tooltip"),
+    ).toHaveTextContent("Importer only.");
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => {
+      expect(screen.queryByTestId("questionnaire-tooltip")).toBeNull();
+    });
+  });
+
+  it("opens tooltips on hover", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v3-hover"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    await user.hover(
+      screen.getByTestId("tooltip-button-core_deliverable-core_importer"),
+    );
+    expect(
+      await screen.findByTestId("questionnaire-tooltip"),
+    ).toHaveTextContent("Importer only.");
+  });
+
+  it("resets persisted state when a new questionnaire revision arrives", async () => {
+    const firstPresentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v4"),
+      { secret: SECRET },
+    );
+    const secondPresentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v5"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({
+      initialToolResult: firstPresentation,
+      widgetState: {
+        questionnaireId: firstPresentation.structuredContent.questionnaireId,
+        revision: firstPresentation.structuredContent.revision,
+        currentQuestionIndex: 1,
+        submitSucceeded: false,
+        answers: {
+          core_deliverable: {
+            mode: "option",
+            optionId: "breeder_intake",
+            customAnswer: "",
+          },
+          timeline: {
+            mode: "option",
+            optionId: "one_month",
+            customAnswer: "",
+          },
+        },
+      },
+    });
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={firstPresentation}
+        hostWindow={window}
+      />,
+    );
+
+    await screen.findByTestId("questionnaire-progress");
+    expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+      "2 of 2",
+    );
+
+    await act(async () => {
+      runtime.emitToolResult(secondPresentation);
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+        "1 of 2",
+      );
+    });
+    expect(
+      screen.getByTestId("option-row-core_deliverable-breeder_intake"),
+    ).toHaveAttribute("data-selected", "false");
+  });
+
+  it("renders a stable invalid payload state", async () => {
+    const invalidPresentation = buildPresentQuestionnaireResult(
+      { questionnaireId: "invalid-questionnaire" },
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({
+      initialToolResult: invalidPresentation,
+    });
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={invalidPresentation}
+        hostWindow={window}
+      />,
+    );
+
+    expect(await screen.findByTestId("questionnaire-status")).toHaveTextContent(
+      "The questionnaire payload was invalid.",
+    );
+  });
+
+  it("shows a direct-open diagnostic when the widget has no ChatGPT parent", () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v6"),
+      { secret: SECRET },
+    );
+    const runtime = {
+      kind: "host-bridge",
+      initialize: vi.fn(async () => undefined),
+      getInitialToolResult: vi.fn(() => presentation),
+    };
+    const standaloneWindow: any = {
+      parent: null,
+      openai: undefined,
+    };
+    standaloneWindow.parent = standaloneWindow;
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={standaloneWindow}
+      />,
+    );
+
+    expect(
+      screen.getByTestId("questionnaire-standalone-notice"),
+    ).toHaveTextContent(
+      "This widget is meant to run inside ChatGPT Developer Mode.",
+    );
+  });
+
+  it("uses cancel wording and hides the primary action until the final step for option selections", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v7"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    expect(screen.getByTestId("questionnaire-dismiss")).toHaveTextContent(
+      "Cancel",
+    );
+    expect(screen.queryByTestId("questionnaire-primary")).toBeNull();
+    expect(screen.getByTestId("questionnaire-previous").className).toContain(
+      "text-tertiary",
+    );
+    expect(screen.getByTestId("custom-input-core_deliverable")).toHaveAttribute(
+      "placeholder",
+      "Other",
+    );
+
+    await user.click(screen.getByTestId("custom-input-core_deliverable"));
+    await user.keyboard("Something narrower");
+    expect(screen.getByTestId("questionnaire-next").className).toContain(
+      "text-primary",
+    );
+
+    await user.click(
+      screen.getByTestId("option-button-core_deliverable-core_importer"),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+        "2 of 2",
+      );
+    });
+    await user.click(screen.getByTestId("questionnaire-previous"));
+    await waitFor(() => {
+      expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+        "1 of 2",
+      );
+    });
+    expect(
+      screen.getByTestId("option-row-core_deliverable-core_importer"),
+    ).toHaveAttribute("data-selected", "true");
+    expect(screen.getByTestId("questionnaire-next").className).toContain(
+      "text-primary",
+    );
+    expect(screen.queryByTestId("questionnaire-primary")).toBeNull();
+    await user.click(screen.getByTestId("questionnaire-next"));
+    await waitFor(() => {
+      expect(screen.getByTestId("questionnaire-progress")).toHaveTextContent(
+        "2 of 2",
+      );
+    });
+    expect(screen.getByTestId("questionnaire-next").className).toContain(
+      "text-tertiary",
+    );
+    expect(screen.getByTestId("questionnaire-primary")).toHaveTextContent(
+      "Submit",
+    );
+    await user.click(screen.getByTestId("option-button-timeline-two_weeks"));
+    expect(screen.getByTestId("questionnaire-primary").className).toContain(
+      "bg-primary-solid",
+    );
+  });
+
+  it("confirms before cancelling and lets the user resume answering", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v8"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    await user.click(screen.getByTestId("questionnaire-dismiss"));
+
+    expect(
+      screen.getByTestId("questionnaire-cancel-confirmation"),
+    ).toHaveTextContent("Cancel this questionnaire?");
+    expect(screen.queryByTestId("questionnaire-shell")).toBeNull();
+
+    await user.click(screen.getByTestId("questionnaire-resume"));
+    expect(screen.getByTestId("questionnaire-shell")).toBeInTheDocument();
+
+    await user.click(screen.getByTestId("questionnaire-dismiss"));
+    await user.click(screen.getByTestId("questionnaire-confirm-cancel"));
+
+    await waitFor(() => {
+      expect(runtime.sendFollowUpMessage).toHaveBeenCalledTimes(1);
+      expect(runtime.requestClose).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it("shows the custom option as a direct inline input and darkens on focus", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v9"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+    const user = userEvent.setup();
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    const customInput = screen.getByTestId("custom-input-core_deliverable");
+    expect(customInput).toHaveAttribute("placeholder", "Other");
+    expect(customInput.className).toContain("text-secondary");
+
+    await user.click(customInput);
+    expect(customInput.className).toContain("text-primary");
+  });
+});
