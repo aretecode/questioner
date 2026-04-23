@@ -1,0 +1,778 @@
+[
+  {
+    "label": "AbhiBusFind Buses",
+    "description": "AbhiBus",
+    "href": "https://chatgpt.com/apps/abhibus/asdk_app_69abcd7987808191a8d6751b29edd747"
+  },
+  {
+    "label": "ADAC MietwagenGünstige Mietwagen weltweit.",
+    "description": "ADAC Mietwagen",
+    "href": "https://chatgpt.com/apps/adac-mietwagen/asdk_app_69a167c2a1048191bad1e0ccadf42599"
+  },
+  {
+    "label": "ALL AccorSearch and book Accor hotels",
+    "description": "ALL Accor",
+    "href": "https://chatgpt.com/apps/all-accor/asdk_app_6964b9f1c11c81919eefdc73903ad657"
+  },
+  {
+    "label": "Almosafer.comFind hotels, resorts and more",
+    "description": "Almosafer.com",
+    "href": "https://chatgpt.com/apps/almosafer-com/asdk_app_69844bec10008191a229927d3b721d9d"
+  },
+  {
+    "label": "Apple MusicBuild playlists and find music",
+    "description": "Apple Music",
+    "href": "https://chatgpt.com/apps/apple-music/asdk_app_6938a94a61d881918ef32cb999ff937c"
+  },
+  {
+    "label": "artueFind art with natural language",
+    "description": "artue",
+    "href": "https://chatgpt.com/apps/artue/asdk_app_69454fa071408191be1425a537a630fb"
+  },
+  {
+    "label": "AtlysGet Your Visa on Time",
+    "description": "Atlys",
+    "href": "https://chatgpt.com/apps/atlys/asdk_app_695be379655c8191b45fc0747b70eae4"
+  },
+  {
+    "label": "AutoScout24Automobile buying and leasing",
+    "description": "AutoScout24",
+    "href": "https://chatgpt.com/apps/autoscout24/asdk_app_69442d964bd08191a7958aabc6e34394"
+  },
+  {
+    "label": "AutoTraderCars, Motorcycles, Boats Deals",
+    "description": "AutoTrader",
+    "href": "https://chatgpt.com/apps/autotrader/asdk_app_694426f4c978819186fffa16b4fab82a"
+  },
+  {
+    "label": "Autovit.roFind your dream car in Autovit",
+    "description": "Autovit.ro",
+    "href": "https://chatgpt.com/apps/autovit-ro/asdk_app_69afd104904c8191a042a1602ae75dff"
+  },
+  {
+    "label": "BibleFind and read Bible verses",
+    "description": "Bible",
+    "href": "https://chatgpt.com/apps/bible/asdk_app_69865a0b673c81919482f6da6fa1684b"
+  },
+  {
+    "label": "BODiFind your best workout plan",
+    "description": "BODi",
+    "href": "https://chatgpt.com/apps/bodi/asdk_app_6973d9d2e15c81919ed38814903e0ebc"
+  },
+  {
+    "label": "Booking.comFind hotels, homes and more",
+    "description": "Booking.com",
+    "href": "https://chatgpt.com/apps/booking-com/connector_69272cb413a081919685ec3c88d1744e"
+  },
+  {
+    "label": "BusbudFind bus and train tickets",
+    "description": "Busbud",
+    "href": "https://chatgpt.com/apps/busbud/asdk_app_6945a0c33d448191bd121973efe850fa"
+  },
+  {
+    "label": "BusonBus tickets in Brazil",
+    "description": "Buson",
+    "href": "https://chatgpt.com/apps/buson/asdk_app_69b9a9c06d3c8191b90a5df8c2e929f2"
+  },
+  {
+    "label": "Cafe24Search, explore, and shop",
+    "description": "Cafe24",
+    "href": "https://chatgpt.com/apps/cafe24/asdk_app_694a040432f481918c9a1f992de6946c"
+  },
+  {
+    "label": "Calorie Tracker GuideFind the right calorie tracker",
+    "description": "Calorie Tracker Guide",
+    "href": "https://chatgpt.com/apps/calorie-tracker-guide/asdk_app_69d5b483b1648191b898e649c63120d5"
+  },
+  {
+    "label": "CalorieCamPersonalised nutrition plans",
+    "description": "CalorieCam",
+    "href": "https://chatgpt.com/apps/caloriecam/asdk_app_69c320d803048191bc2682ea9ff3e5fa"
+  },
+  {
+    "label": "CARS24Find your dream car",
+    "description": "CARS24",
+    "href": "https://chatgpt.com/apps/cars24/asdk_app_6960ed8bd9508191bcc2297e0210d3ec"
+  },
+  {
+    "label": "CottagesDiscover UK holiday cottages",
+    "description": "Cottages",
+    "href": "https://chatgpt.com/apps/cottages/asdk_app_6945254ad31c81919d07ba1c357a1a57"
+  },
+  {
+    "label": "Cruise CriticFind cruise vacations",
+    "description": "Cruise Critic",
+    "href": "https://chatgpt.com/apps/cruise-critic/asdk_app_69602a0b457c81918fe9a56cfcdc1906"
+  },
+  {
+    "label": "DealPilotFind Verified Coupon Codes",
+    "description": "DealPilot",
+    "href": "https://chatgpt.com/apps/dealpilot/asdk_app_6944919000108191aa92215ac75f15f1"
+  },
+  {
+    "label": "DoneDealFind the most new & used cars",
+    "description": "DoneDeal",
+    "href": "https://chatgpt.com/apps/donedeal/asdk_app_69441e180ab08191bfa67c85bdd424c6"
+  },
+  {
+    "label": "eDreamsFind the best deals on flights",
+    "description": "eDreams",
+    "href": "https://chatgpt.com/apps/edreams/asdk_app_69a85fe44a188191a43c7dbc80186d70"
+  },
+  {
+    "label": "ExpediaPlan trips, flights and hotels",
+    "description": "Expedia",
+    "href": "https://chatgpt.com/apps/expedia/connector_68e004f14af881919eb50893d3d9f523"
+  },
+  {
+    "label": "Faire WholesaleDiscover wholesale products",
+    "description": "Faire Wholesale",
+    "href": "https://chatgpt.com/apps/faire-wholesale/asdk_app_699f0262e45c8191ba7faa3e889db906"
+  },
+  {
+    "label": "FareHarborFind tours and activities",
+    "description": "FareHarbor",
+    "href": "https://chatgpt.com/apps/fareharbor/asdk_app_695ce16201208191be7ae2d9a41411d8"
+  },
+  {
+    "label": "FINNJust drive FINN",
+    "description": "FINN",
+    "href": "https://chatgpt.com/apps/finn/asdk_app_69a957610170819189c91507fa3ed4b7"
+  },
+  {
+    "label": "Flight NetworkSearch and book flights",
+    "description": "Flight Network",
+    "href": "https://chatgpt.com/apps/flight-network/asdk_app_69848e517d0c819191695bf9b23f0208"
+  },
+  {
+    "label": "FlixorMovie & TV Recommender",
+    "description": "Flixor",
+    "href": "https://chatgpt.com/apps/flixor/asdk_app_694515af58088191a8b0a0f5f0b6d767"
+  },
+  {
+    "label": "Gametime - Last Minute TicketsSports & Concert Tickets",
+    "description": "Gametime - Last Minute Tickets",
+    "href": "https://chatgpt.com/apps/gametime---last-minute-tickets/asdk_app_6944340f0a508191bf216baea6bc818d"
+  },
+  {
+    "label": "GetYourGuideBook Tours & Activities",
+    "description": "GetYourGuide",
+    "href": "https://chatgpt.com/apps/getyourguide/asdk_app_697b2e34df7481919271077bd5342384"
+  },
+  {
+    "label": "hepsiemlakFind Your Home with Ease",
+    "description": "hepsiemlak",
+    "href": "https://chatgpt.com/apps/hepsiemlak/asdk_app_6981e59048848191be52e8fa2c36ca60"
+  },
+  {
+    "label": "HyattFind hotels and resorts",
+    "description": "Hyatt",
+    "href": "https://chatgpt.com/apps/hyatt/asdk_app_69433857037c8191874b4c3b35bb3468"
+  },
+  {
+    "label": "idealistaFind properties to buy or rent",
+    "description": "idealista",
+    "href": "https://chatgpt.com/apps/idealista/asdk_app_6996f481ed0c8191852f9c34c6a97d44"
+  },
+  {
+    "label": "Insight TimerMeditation and Sleep Library",
+    "description": "Insight Timer",
+    "href": "https://chatgpt.com/apps/insight-timer/asdk_app_6985455f9ad48191954c37eddafc782d"
+  },
+  {
+    "label": "ixigoFind Flights, Hotels and more",
+    "description": "ixigo",
+    "href": "https://chatgpt.com/apps/ixigo/asdk_app_69cbdba270288191b7815a464959de9f"
+  },
+  {
+    "label": "JinkoFind Where and When to Travel",
+    "description": "Jinko",
+    "href": "https://chatgpt.com/apps/jinko/asdk_app_694332c5be2c81919d04be7cb9143a05"
+  },
+  {
+    "label": "KleinanzeigenEchte Deals. Echte Menschen.",
+    "description": "Kleinanzeigen",
+    "href": "https://chatgpt.com/apps/kleinanzeigen/asdk_app_694a63a053f081918b9a3738bd3640c9"
+  },
+  {
+    "label": "KlookFind travel things-to-do",
+    "description": "Klook",
+    "href": "https://chatgpt.com/apps/klook/asdk_app_6964a85e4b188191b1388655fd37aaec"
+  },
+  {
+    "label": "komootFind outdoor sport routes",
+    "description": "komoot",
+    "href": "https://chatgpt.com/apps/komoot/asdk_app_6943d405cbac8191bc7aa723c333335e"
+  },
+  {
+    "label": "Krikey AI AnimationAnimate Music Videos",
+    "description": "Krikey AI Animation",
+    "href": "https://chatgpt.com/apps/krikey-ai-animation/asdk_app_6997f8d1d2b881918b3df37416e95c2b"
+  },
+  {
+    "label": "LambusPlan trips together",
+    "description": "Lambus",
+    "href": "https://chatgpt.com/apps/lambus/asdk_app_69cec72d82948191b3d3b7550fdd2e8c"
+  },
+  {
+    "label": "Little CaesarsPlan and place your order!",
+    "description": "Little Caesars",
+    "href": "https://chatgpt.com/apps/little-caesars/asdk_app_69c186ac1acc81919f4a7faf30baab82"
+  },
+  {
+    "label": "LoftFind your next property",
+    "description": "Loft",
+    "href": "https://chatgpt.com/apps/loft/asdk_app_69bda0ecbc0881919d6fddb830721187"
+  },
+  {
+    "label": "MakeMyTripDiscover & book flights,hotels",
+    "description": "MakeMyTrip",
+    "href": "https://chatgpt.com/apps/makemytrip/asdk_app_697889aa44408191a672657ce9a3dde1"
+  },
+  {
+    "label": "MalwarebytesVerify links, domains, phones.",
+    "description": "Malwarebytes",
+    "href": "https://chatgpt.com/apps/malwarebytes/asdk_app_6943d1778c8c81918f4c9ddf4849ca41"
+  },
+  {
+    "label": "MangaBoomTurn Text & Chat into Comics",
+    "description": "MangaBoom",
+    "href": "https://chatgpt.com/apps/mangaboom/asdk_app_694515f686a88191abd2f9c020d4bc06"
+  },
+  {
+    "label": "MyRegistry.comAll Stores, One Registry®",
+    "description": "MyRegistry.com",
+    "href": "https://chatgpt.com/apps/myregistry-com/asdk_app_69c1b82faf2c81919e80900a7443dcfd"
+  },
+  {
+    "label": "OmioBook trains, buses & flights",
+    "description": "Omio",
+    "href": "https://chatgpt.com/apps/omio/asdk_app_69452c927b948191b2ea4515d84601ea"
+  },
+  {
+    "label": "PC ExpressBuy groceries online",
+    "description": "PC Express",
+    "href": "https://chatgpt.com/apps/pc-express/asdk_app_6944b4329b048191a7bb3376cb1725fc"
+  },
+  {
+    "label": "PennyShop deals, track prices",
+    "description": "Penny",
+    "href": "https://chatgpt.com/apps/penny/asdk_app_6965466accf0819197b9e502e7326b43"
+  },
+  {
+    "label": "PricelineFind hotel and travel deals",
+    "description": "Priceline",
+    "href": "https://chatgpt.com/apps/priceline/asdk_app_694c08abbb5481918f814ea25c49a9d6"
+  },
+  {
+    "label": "QuintoAndarFind your ideal home",
+    "description": "QuintoAndar",
+    "href": "https://chatgpt.com/apps/quintoandar/asdk_app_6967a44d66348191b91c9bf4e417794e"
+  },
+  {
+    "label": "realestate.com.auSearch Australian property",
+    "description": "realestate.com.au",
+    "href": "https://chatgpt.com/apps/realestate-com-au/asdk_app_6943a66cd50881918bee527e5fbdcde3"
+  },
+  {
+    "label": "RecorridoFind and compare bus tickets",
+    "description": "Recorrido",
+    "href": "https://chatgpt.com/apps/recorrido/asdk_app_694414c0413c8191bcebca4352224995"
+  },
+  {
+    "label": "redBusInter-city Bus Search",
+    "description": "redBus",
+    "href": "https://chatgpt.com/apps/redbus/asdk_app_6985bcfea1dc8191a6125b4efbf6d17e"
+  },
+  {
+    "label": "RedfinFind and tour homes for sale",
+    "description": "Redfin",
+    "href": "https://chatgpt.com/apps/redfin/asdk_app_69446e62b0448191925a9c3398500f72"
+  },
+  {
+    "label": "RIFO HomeFind Homes to Buy and Rent",
+    "description": "RIFO Home",
+    "href": "https://chatgpt.com/apps/rifo-home/asdk_app_694af876013c8191ac0c6b83e05a2a1b"
+  },
+  {
+    "label": "Rome2RioDiscover how to get anywhere",
+    "description": "Rome2Rio",
+    "href": "https://chatgpt.com/apps/rome2rio/asdk_app_69434d007214819191b98d7845245443"
+  },
+  {
+    "label": "SeatGeekBuy event tickets",
+    "description": "SeatGeek",
+    "href": "https://chatgpt.com/apps/seatgeek/asdk_app_69b21647523881919b220a29cea4dd3d"
+  },
+  {
+    "label": "ShazamIdentify songs instantly",
+    "description": "Shazam",
+    "href": "https://chatgpt.com/apps/shazam/asdk_app_6944570636288191b7944d8c4a3fb857"
+  },
+  {
+    "label": "SkyscannerFind cheap flights",
+    "description": "Skyscanner",
+    "href": "https://chatgpt.com/apps/skyscanner/asdk_app_694546cd042881919bb746a8dc300f38"
+  },
+  {
+    "label": "SoftonicSearch and discover software",
+    "description": "Softonic",
+    "href": "https://chatgpt.com/apps/softonic/asdk_app_69540437a10c8191835329e67f68cfd8"
+  },
+  {
+    "label": "SparkSpotFind parking spots",
+    "description": "SparkSpot",
+    "href": "https://chatgpt.com/apps/sparkspot/asdk_app_699dacd9a5388191aa0751100382e0b7"
+  },
+  {
+    "label": "SpotifyMusic and podcasts for you",
+    "description": "Spotify",
+    "href": "https://chatgpt.com/apps/spotify/connector_68de829bf7648191acd70a907364c67c"
+  },
+  {
+    "label": "StandvirtualYour dream car in Standvirtual",
+    "description": "Standvirtual",
+    "href": "https://chatgpt.com/apps/standvirtual/asdk_app_69c2b84775a88191be24591433fbfd30"
+  },
+  {
+    "label": "TarotTarot Reading & Divination",
+    "description": "Tarot",
+    "href": "https://chatgpt.com/apps/tarot/asdk_app_6943a2c078b0819188de39e4fe168d9b"
+  },
+  {
+    "label": "TicketmasterSearch Ticketmaster For Events",
+    "description": "Ticketmaster",
+    "href": "https://chatgpt.com/apps/ticketmaster/asdk_app_69b1c539d7f8819184ba2653b9872f90"
+  },
+  {
+    "label": "tiket.comFind flights and hotels",
+    "description": "tiket.com",
+    "href": "https://chatgpt.com/apps/tiket-com/asdk_app_69959256cac48191902ac0fb8991a26c"
+  },
+  {
+    "label": "TillysShop clothing, Shoes & Accesso",
+    "description": "Tillys",
+    "href": "https://chatgpt.com/apps/tillys/asdk_app_69b07f4ee2c08191af4e2950096a046f"
+  },
+  {
+    "label": "TourRadarFind multiday tours & packages",
+    "description": "TourRadar",
+    "href": "https://chatgpt.com/apps/tourradar/asdk_app_697a07e2c2b8819196dc75fb56fd02e6"
+  },
+  {
+    "label": "TripadvisorBook top-rated hotels",
+    "description": "Tripadvisor",
+    "href": "https://chatgpt.com/apps/tripadvisor/connector_69050bf6de9c8191b3968f2cc08d33d6"
+  },
+  {
+    "label": "TuroSearch Turo car rentals",
+    "description": "Turo",
+    "href": "https://chatgpt.com/apps/turo/asdk_app_6962f22632708191ac37920ed65e5392"
+  },
+  {
+    "label": "ViatorFind travel experiences",
+    "description": "Viator",
+    "href": "https://chatgpt.com/apps/viator/asdk_app_6943d8c716c08191bb9a3ef0358147e2"
+  },
+  {
+    "label": "Vio.comBooking hotels & travel deals",
+    "description": "Vio.com",
+    "href": "https://chatgpt.com/apps/vio-com/asdk_app_6943ea2205bc819197978fd17e22f5c1"
+  },
+  {
+    "label": "Vivid SeatsShop tickets to live events",
+    "description": "Vivid Seats",
+    "href": "https://chatgpt.com/apps/vivid-seats/asdk_app_6949b040fc98819180163e512d3bc878"
+  },
+  {
+    "label": "WeatherPromiseGet paid if it rains",
+    "description": "WeatherPromise",
+    "href": "https://chatgpt.com/apps/weatherpromise/asdk_app_69a97ec87f588191b8e25181d977dc24"
+  },
+  {
+    "label": "WegoCompare flights & hotels",
+    "description": "Wego",
+    "href": "https://chatgpt.com/apps/wego/asdk_app_699d77ab2460819190ca206f109541ca"
+  },
+  {
+    "label": "WikilocYour perfect trail. Just ask.",
+    "description": "Wikiloc",
+    "href": "https://chatgpt.com/apps/wikiloc/asdk_app_69c1784c29208191a35b4ddef3c7e6d5"
+  },
+  {
+    "label": "Zen ShoppingSmart shopping, all stores",
+    "description": "Zen Shopping",
+    "href": "https://chatgpt.com/apps/zen-shopping/asdk_app_6944c4eec37c8191839ab9eafaa2f1f4"
+  },
+  {
+    "label": "ZolaFind wedding vendors",
+    "description": "Zola",
+    "href": "https://chatgpt.com/apps/zola/asdk_app_6944237ed76c8191aa27dfa79198aeca"
+  },
+  {
+    "label": "ZumbaFind Zumba classes",
+    "description": "Zumba",
+    "href": "https://chatgpt.com/apps/zumba/asdk_app_6957f7b0146081919810c8f1fbbccf45"
+  },
+  {
+    "label": "ZumperFind your perfect rental",
+    "description": "Zumper",
+    "href": "https://chatgpt.com/apps/zumper/asdk_app_6944bb2abac08191b2584a3ac4a1c448"
+  },
+  {
+    "label": "아모레몰 AMORE MALL공식 브랜드 쇼핑부터 스마트 뷰티 케어까지",
+    "description": "아모레몰 AMORE MALL",
+    "href": "https://chatgpt.com/apps/amore-mall/asdk_app_697ab8ecb004819180d0e574ba5d4ff8"
+  },
+  {
+    "label": "요기요배달할 때마다 포인트 적립",
+    "description": "요기요",
+    "href": "https://chatgpt.com/apps/app/asdk_app_6944c51054388191a007431b1f1b71b2"
+  },
+
+  {
+    "label": "Aha!Connect to sync Aha! product roadmaps and features for use in ChatGPT.",
+    "description": "Aha!",
+    "href": "https://chatgpt.com/apps/aha/connector_251970f16cb647d4b76fc445753f9276"
+  },
+  {
+    "label": "Azure BoardsConnect to sync Azure DevOps work items and repos for use in ChatGPT.",
+    "description": "Azure Boards",
+    "href": "https://chatgpt.com/apps/azure-boards/connector_da257d66000a45c683fe44e411037409"
+  },
+  {
+    "label": "BasecampConnect to sync Basecamp projects and to-dos for use in ChatGPT.",
+    "description": "Basecamp",
+    "href": "https://chatgpt.com/apps/basecamp/connector_4d2f184d2773465f977823d8d03a059a"
+  },
+  {
+    "label": "DatadogConnector exposing common Datadog REST API endpoints useful in on-call workflows",
+    "description": "Datadog",
+    "href": "https://chatgpt.com/apps/datadog/connector_fcead6f527b44ea791d57da2a6022f18"
+  },
+  {
+    "label": "GitHubAccess repositories, issues, and pull requests. Required for some features such as Codex",
+    "description": "GitHub",
+    "href": "https://chatgpt.com/apps/github/connector_76869538009648d5b282a4bb21c3d157"
+  },
+  {
+    "label": "GitLab IssuesConnect to sync GitLab Issues and merge requests for use in ChatGPT.",
+    "description": "GitLab Issues",
+    "href": "https://chatgpt.com/apps/gitlab-issues/connector_0c9786b2f41f41558056126bdb46c9bd"
+  },
+  {
+    "label": "GmailFind and reference emails from your inbox.",
+    "description": "Gmail",
+    "href": "https://chatgpt.com/apps/gmail/connector_2128aebfecb84f64a069897515042a44"
+  },
+  {
+    "label": "Google CalendarLook up events and availability.",
+    "description": "Google Calendar",
+    "href": "https://chatgpt.com/apps/google-calendar/connector_947e0d954944416db111db556030eea6"
+  },
+  {
+    "label": "Google ContactsReference saved contact details.",
+    "description": "Google Contacts",
+    "href": "https://chatgpt.com/apps/google-contacts/connector_c0f748249d6a42aea4b00fd375570ded"
+  },
+  {
+    "label": "Google DriveSearch and work with files from Google Drive, Docs, Sheets, and Slides.",
+    "description": "Google Drive",
+    "href": "https://chatgpt.com/apps/google-drive/connector_5f3c8c41a1e54ad7a76272c89e2554fa"
+  },
+  {
+    "label": "Help ScoutConnect to sync Help Scout mailboxes and conversations for use in ChatGPT.",
+    "description": "Help Scout",
+    "href": "https://chatgpt.com/apps/help-scout/connector_b969d12728c04baeb585eb9299be3b6d"
+  },
+  {
+    "label": "IntercomLook up past user chats and tickets.",
+    "description": "Intercom",
+    "href": "https://chatgpt.com/apps/intercom/connector_9f3d361ec84b4c6588a7129a2d4e3cb3"
+  },
+  {
+    "label": "Microsoft Outlook CalendarLook up events and availability.",
+    "description": "Microsoft Outlook Calendar",
+    "href": "https://chatgpt.com/apps/microsoft-outlook-calendar/connector_e6a7394682e24467ac68c60696f275a4"
+  },
+  {
+    "label": "Microsoft Outlook EmailSearch and reference your Outlook email.",
+    "description": "Microsoft Outlook Email",
+    "href": "https://chatgpt.com/apps/microsoft-outlook-email/connector_4aaab2856305417b993eca9a216aaf6e"
+  },
+  {
+    "label": "Microsoft SharePointSearch and pull from shared sites and OneDrive.",
+    "description": "Microsoft SharePoint",
+    "href": "https://chatgpt.com/apps/microsoft-sharepoint/connector_1e4f6a44acf14e3ca1d96672f8c945bc"
+  },
+  {
+    "label": "Microsoft TeamsLook up chats and messages.",
+    "description": "Microsoft Teams",
+    "href": "https://chatgpt.com/apps/microsoft-teams/connector_246af0940da3457da0e751171dc1ce60"
+  },
+  {
+    "label": "PipedriveConnect to sync Pipedrive deals and contacts for use in ChatGPT.",
+    "description": "Pipedrive",
+    "href": "https://chatgpt.com/apps/pipedrive/connector_36803b8cc4164d84aa3fbfc7ddb420e1"
+  },
+  {
+    "label": "SendGridConnector for interacting with the SendGrid email API.",
+    "description": "SendGrid",
+    "href": "https://chatgpt.com/apps/sendgrid/connector_554ce9f9020d36085149b4f48f4032b3"
+  },
+  {
+    "label": "Teamwork.comConnect to sync Teamwork projects and tasks for use in ChatGPT.",
+    "description": "Teamwork.com",
+    "href": "https://chatgpt.com/apps/teamwork-com/connector_86de01a2aaf544b0a039013db9bcfae7"
+  },
+  {
+    "label": "ZohoConnect to sync Zoho CRM records and activities for use in ChatGPT.",
+    "description": "Zoho",
+    "href": "https://chatgpt.com/apps/zoho/connector_fd0f007550a242459d6dd1f923668769"
+  },
+  {
+    "label": "Zoho DeskConnect to sync Zoho Desk tickets and customer conversations for use in ChatGPT.",
+    "description": "Zoho Desk",
+    "href": "https://chatgpt.com/apps/zoho-desk/connector_bc42113c21de4f94a5b5259c2aa914f6"
+  },
+  {
+    "label": "Ace Knowledge GraphTurn Docs & Topics to Graphs",
+    "description": "Ace Knowledge Graph",
+    "href": "https://chatgpt.com/apps/ace-knowledge-graph/asdk_app_6944f7c806d0819195abf0177e5ff78a"
+  },
+  {
+    "label": "Ace Quiz MakerTurn PDFs & Notes to Quizzes",
+    "description": "Ace Quiz Maker",
+    "href": "https://chatgpt.com/apps/ace-quiz-maker/asdk_app_6948b604f2388191b8c2b99c44f583a1"
+  },
+  {
+    "label": "Adobe AcrobatEdit and organize PDFs easily",
+    "description": "Adobe Acrobat",
+    "href": "https://chatgpt.com/apps/adobe-acrobat/connector_6938a7d323f48191aeabaf579802bf45"
+  },
+  {
+    "label": "Adobe ExpressDesign posts, flyers, and more",
+    "description": "Adobe Express",
+    "href": "https://chatgpt.com/apps/adobe-express/asdk_app_699d522f170c81919c824678c7c03732"
+  },
+  {
+    "label": "Adobe PhotoshopEdit & transform your images",
+    "description": "Adobe Photoshop",
+    "href": "https://chatgpt.com/apps/adobe-photoshop/connector_69312da8e4dc81919370cb86fd172b6c"
+  },
+  {
+    "label": "AI Voice GeneratorCreate AI voiceovers",
+    "description": "AI Voice Generator",
+    "href": "https://chatgpt.com/apps/ai-voice-generator/asdk_app_698f531bfb808191933a0dedad26a8c7"
+  },
+  {
+    "label": "AieraFinance data for professionals",
+    "description": "Aiera",
+    "href": "https://chatgpt.com/apps/aiera/asdk_app_6967ddccc88881918a3733322b6bdf1a"
+  },
+  {
+    "label": "AirtableAdd structured data to ChatGPT",
+    "description": "Airtable",
+    "href": "https://chatgpt.com/apps/airtable/asdk_app_693ca6ce2db08191bb52d66743c65184"
+  },
+  {
+    "label": "AlpicMonitor your MCP App & server",
+    "description": "Alpic",
+    "href": "https://chatgpt.com/apps/alpic/asdk_app_6996e5762c508191846b87c57edbbebe"
+  },
+  {
+    "label": "AnyPDF - Your PDF ConverterConvert and edit PDFs easily",
+    "description": "AnyPDF - Your PDF Converter",
+    "href": "https://chatgpt.com/apps/anypdf---your-pdf-converter/asdk_app_69849384749c819188af29a10b81b50d"
+  },
+  {
+    "label": "ApixelAI image generation",
+    "description": "Apixel",
+    "href": "https://chatgpt.com/apps/apixel/asdk_app_6945133e20cc8191be09a0b3692ed5f3"
+  },
+  {
+    "label": "ApplyBoardFind educational programs",
+    "description": "ApplyBoard",
+    "href": "https://chatgpt.com/apps/applyboard/asdk_app_698a66e4227c8191b75dd67742387dcf"
+  },
+  {
+    "label": "AsanaTurn chats into actions",
+    "description": "Asana",
+    "href": "https://chatgpt.com/apps/asana/asdk_app_69616780bd208191b4fb44ba44f72b61"
+  },
+  {
+    "label": "Atlassian RovoRead/write Jira & Confluence",
+    "description": "Atlassian Rovo",
+    "href": "https://chatgpt.com/apps/atlassian-rovo/connector_692de805e3ec8191834719067174a384"
+  },
+  {
+    "label": "Awesome Slides Slides with video & voiceover",
+    "description": "Awesome Slides",
+    "href": "https://chatgpt.com/apps/awesome-slides/asdk_app_6944fb902e588191a8d2c78c59057984"
+  },
+  {
+    "label": "B12 Website GeneratorCreate a website in seconds",
+    "description": "B12 Website Generator",
+    "href": "https://chatgpt.com/apps/b12-website-generator/asdk_app_694361dfee78819186aabf41a657510e"
+  },
+  {
+    "label": "BankrateBrowse savings products",
+    "description": "Bankrate",
+    "href": "https://chatgpt.com/apps/bankrate/asdk_app_69a730a1c4448191ac0bb23d5aa9ee3f"
+  },
+  {
+    "label": "Base44Base44: Build Apps with AI",
+    "description": "Base44",
+    "href": "https://chatgpt.com/apps/base44/asdk_app_6952514760dc8191ab148f77c5794d46"
+  },
+  {
+    "label": "Beautiful.aiTurn ideas into presentations",
+    "description": "Beautiful.ai",
+    "href": "https://chatgpt.com/apps/beautiful-ai/asdk_app_69433d565fa8819193c333c261b7d8a2"
+  },
+  {
+    "label": "BluTranslateTranslate PDFs and documents",
+    "description": "BluTranslate",
+    "href": "https://chatgpt.com/apps/blutranslate/asdk_app_6970ff6fa5b08191b55facf19c351371"
+  },
+  {
+    "label": "BotpressProduction-ready AI agents",
+    "description": "Botpress",
+    "href": "https://chatgpt.com/apps/botpress/asdk_app_698641f6925c81918cbc124d87370d06"
+  },
+  {
+    "label": "BoxSecurely access Box content",
+    "description": "Box",
+    "href": "https://chatgpt.com/apps/box/asdk_app_695bfc98071c8191bac7bc479aa27de7"
+  },
+  {
+    "label": "Brand24Analyze online discussions",
+    "description": "Brand24",
+    "href": "https://chatgpt.com/apps/brand24/asdk_app_695ba18f3294819196bbe3bdc5630bf3"
+  },
+  {
+    "label": "BrexAutomate expense workflows",
+    "description": "Brex",
+    "href": "https://chatgpt.com/apps/brex/asdk_app_6961bc9309ec819199ce7ce38b7d3bf1"
+  },
+  {
+    "label": "CanvaSearch, create, edit designs",
+    "description": "Canva",
+    "href": "https://chatgpt.com/apps/canva/connector_68df33b1a2d081918778431a9cfca8ba"
+  },
+  {
+    "label": "Carta CRMFind deals, investors, notes.",
+    "description": "Carta CRM",
+    "href": "https://chatgpt.com/apps/carta-crm/asdk_app_69d6804c5c2481919b2674401922ebba"
+  },
+  {
+    "label": "CB InsightsPredictive intelligence",
+    "description": "CB Insights",
+    "href": "https://chatgpt.com/apps/cb-insights/asdk_app_69a85d518e2c81918694d9a48e3def41"
+  },
+  {
+    "label": "CirclebackAccess context from meetings",
+    "description": "Circleback",
+    "href": "https://chatgpt.com/apps/circleback/asdk_app_695308f21c648191a0dd48dc9965f4bb"
+  },
+  {
+    "label": "ClayFind and engage prospects",
+    "description": "Clay",
+    "href": "https://chatgpt.com/apps/clay/asdk_app_69377d07cd9c8191a988f06f15b8c674"
+  },
+  {
+    "label": "ClickUpAutomate projects, docs, reports",
+    "description": "ClickUp",
+    "href": "https://chatgpt.com/apps/clickup/asdk_app_69431e6d26b88191b4029488aeb42f5b"
+  },
+  {
+    "label": "CloudinaryManage, modify, and host your images & videos",
+    "description": "Cloudinary",
+    "href": "https://chatgpt.com/apps/cloudinary/asdk_app_691f245d4070819184e05b4889161ba8"
+  },
+  {
+    "label": "ClutchBuy & sell used cars in Canada",
+    "description": "Clutch",
+    "href": "https://chatgpt.com/apps/clutch/asdk_app_69c2f011e9648191be06bdb3896952a4"
+  },
+  {
+    "label": "Common RoomFind contacts and accounts",
+    "description": "Common Room",
+    "href": "https://chatgpt.com/apps/common-room/asdk_app_6970230238d8819196e64c67af28ab38"
+  },
+  {
+    "label": "ConsensusExplore scientific research",
+    "description": "Consensus",
+    "href": "https://chatgpt.com/apps/consensus/asdk_app_6943e6f4a928819195962de16fb9ffe4"
+  },
+  {
+    "label": "CourseraSkill-building course videos",
+    "description": "Coursera",
+    "href": "https://chatgpt.com/apps/coursera/connector_68e01e8c1c2081918b4567a0b959d3ff"
+  },
+  {
+    "label": "CubeAnalyze your financial data",
+    "description": "Cube",
+    "href": "https://chatgpt.com/apps/cube/asdk_app_69a5c0184ae48191a37b0a05ff0f76ec"
+  },
+  {
+    "label": "DaloopaFinancial KPIs with links",
+    "description": "Daloopa",
+    "href": "https://chatgpt.com/apps/daloopa/connector_692f6343042c8191b6617e8352444692"
+  },
+  {
+    "label": "DataCampLearn AI and Coding Skills",
+    "description": "DataCamp",
+    "href": "https://chatgpt.com/apps/datacamp/asdk_app_694554ff18b881919f022f6dc96dc038"
+  },
+  {
+    "label": "DEWAView bills, services and more.",
+    "description": "DEWA",
+    "href": "https://chatgpt.com/apps/dewa/asdk_app_6979a17a49a481919e64da0a47a7c005"
+  },
+  {
+    "label": "DexManage your Dex CRM",
+    "description": "Dex",
+    "href": "https://chatgpt.com/apps/dex/asdk_app_69a79848c5708191b157a64ff93bc799"
+  },
+  {
+    "label": "DocketYour product knowledge expert",
+    "description": "Docket",
+    "href": "https://chatgpt.com/apps/docket/asdk_app_695f5fdd510c8191b10eb0ff0a3369ef"
+  },
+  {
+    "label": "Domotz (Preview)Monitor and manage networks",
+    "description": "Domotz (Preview)",
+    "href": "https://chatgpt.com/apps/domotz--preview/asdk_app_69cd33767b588191943cac9334a5fc51"
+  },
+  {
+    "label": "Dow Jones FactivaAccess global business news.",
+    "description": "Dow Jones Factiva",
+    "href": "https://chatgpt.com/apps/dow-jones-factiva/asdk_app_69a843c0928081918d0c8ecadf4b5274"
+  },
+  {
+    "label": "DropboxAccess, save and share files",
+    "description": "Dropbox",
+    "href": "https://chatgpt.com/apps/dropbox/asdk_app_69b31dc2110c8191b8b47dc98fe5a052"
+  },
+  {
+    "label": "Dropbox DashAI that understands your work",
+    "description": "Dropbox Dash",
+    "href": "https://chatgpt.com/apps/dropbox-dash/asdk_app_69ca45719b948191999f401a2108740b"
+  },
+  {
+    "label": "edXLearn new skills online",
+    "description": "edX",
+    "href": "https://chatgpt.com/apps/edx/asdk_app_6984b93c082c8191bf63f5f8773fbc7a"
+  },
+  {
+    "label": "EgnyteFind and analyze your files",
+    "description": "Egnyte",
+    "href": "https://chatgpt.com/apps/egnyte/connector_691f749cd9088191befeb1d543c37d98"
+  },
+  {
+    "label": "EnhancvPDF Resume Templates",
+    "description": "Enhancv",
+    "href": "https://chatgpt.com/apps/enhancv/asdk_app_69b9670d4e9881919c1a3f1d2a3cc5d5"
+  }
+]

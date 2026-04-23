@@ -1,0 +1,13 @@
+interface:
+  display_name: "OpenAI Apps SDK"
+  short_description: "Production ChatGPT app design and delivery"
+  default_prompt: "Use $openai-apps-sdk with $openai-docs to design a narrow, review-ready ChatGPT app with a use-case matrix, precise tool map, MCP-first widget and state boundaries, and a testable launch plan."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "openaiDeveloperDocs"
+      description: "OpenAI developer docs MCP server for current Apps SDK guidance"
+      transport: "streamable_http"
+      url: "https://developers.openai.com/mcp"
+policy:
+  allow_implicit_invocation: true

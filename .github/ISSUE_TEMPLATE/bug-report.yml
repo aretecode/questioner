@@ -1,0 +1,34 @@
+name: Bug Report
+description: Report a reproducible Questioner problem.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting a bug. Do not include secrets or sensitive security details here; use SECURITY.md for sensitive reports."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include prompts, routes, and visible behavior when relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, ChatGPT surface, or local runtime details.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Add non-sensitive logs or screenshots if useful.
+

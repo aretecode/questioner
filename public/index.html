@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Questioner | Interactive plan and question mode for ChatGPT</title>
+    <meta
+      name="description"
+      content="Interactive plan and question mode for ChatGPT."
+    />
+    <meta name="application-name" content="Questioner" />
+    <meta name="author" content="Arete Code" />
+    <link rel="canonical" href="https://questioner.dev/" />
+    <meta property="og:site_name" content="Questioner" />
+    <meta property="og:title" content="Questioner" />
+    <meta
+      property="og:description"
+      content="Interactive plan and question mode for ChatGPT."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://questioner.dev/" />
+    <meta property="og:image" content="https://questioner.dev/og/questioner-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Questioner" />
+    <meta
+      name="twitter:description"
+      content="Interactive plan and question mode for ChatGPT."
+    />
+    <meta name="twitter:image" content="https://questioner.dev/og/questioner-home-og.png" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#fbfbf7"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#111111"
+    />
+    <link rel="icon" type="image/svg+xml" href="/questioner-logo.svg" />
+    <link rel="apple-touch-icon" href="/questioner-logo.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": "https://questioner.dev/#software",
+        "name": "Questioner",
+        "alternateName": "Questioner for ChatGPT",
+        "description": "Interactive plan and question mode for ChatGPT.",
+        "applicationCategory": "ProductivityApplication",
+        "applicationSubCategory": "ChatGPT app",
+        "operatingSystem": "ChatGPT",
+        "url": "https://questioner.dev/",
+        "image": "https://questioner.dev/og/questioner-home-og.png",
+        "logo": "https://questioner.dev/questioner-logo.svg",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Arete Code",
+          "url": "https://github.com/aretecode/questioner"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Arete Code",
+          "url": "https://github.com/aretecode/questioner"
+        },
+        "featureList": [
+          "Ask one structured question at a time in ChatGPT",
+          "Show option descriptions with info tooltips",
+          "Accept optional custom answers",
+          "Return normalized structured submissions",
+          "Use stateless signed submission validation"
+        ],
+        "sameAs": [
+          "https://github.com/aretecode/questioner"
+        ],
+        "privacyPolicy": "https://questioner.dev/privacy-policy",
+        "termsOfService": "https://questioner.dev/terms-of-use"
+      }
+    </script>
+  </head>
+  <body>
+    <main class="page landing-page">
+      <section class="app-profile">
+        <header class="app-header">
+          <div class="logo-badge" aria-hidden="true">
+            <img
+              class="logo-image"
+              src="/questioner-logo.svg"
+              alt=""
+              width="862"
+              height="905"
+            />
+          </div>
+
+          <div class="app-title-row">
+            <h1>Questioner</h1>
+            <a class="pill primary connect-pill" href="https://questioner.dev/mcp">
+              <span class="connect-pill-label">Connect</span>
+            </a>
+          </div>
+
+          <p class="lead">
+            Interactive plan and question mode for ChatGPT.
+          </p>
+        </header>
+
+        <section class="showcase-strip" aria-label="Questioner examples">
+          <article class="showcase-card showcase-card-sky">
+            <p class="showcase-chatline">
+              <strong>@Questioner</strong> ask one focused question at a time and keep the
+              answer obvious
+            </p>
+
+            <div class="showcase-stage">
+              <div class="showcase-stage-media">
+                <img
+                  class="showcase-image"
+                  src="/landing-preview-initial.png"
+                  alt="Questioner showing a single focused question with large answer rows."
+                  width="980"
+                  height="460"
+                  loading="lazy"
+                />
+              </div>
+
+              <p class="showcase-caption">
+                One clear question. Large answer rows. Fast to complete.
+              </p>
+            </div>
+          </article>
+
+          <article class="showcase-card showcase-card-sun">
+            <p class="showcase-chatline">
+              <strong>@Questioner</strong> let people write their own answer when none of the
+              defaults fit
+            </p>
+
+            <div class="showcase-stage">
+              <div class="showcase-stage-media">
+                <img
+                  class="showcase-image"
+                  src="/landing-preview-custom-answer.png"
+                  alt="Questioner showing the custom answer row active with a typed response."
+                  width="980"
+                  height="460"
+                  loading="lazy"
+                />
+              </div>
+
+              <p class="showcase-caption">
+                Add a custom answer when the default choices are not enough.
+              </p>
+            </div>
+          </article>
+
+          <article class="showcase-card showcase-card-cyan">
+            <p class="showcase-chatline">
+              <strong>@Questioner</strong> collapse once complete and keep the transcript clean
+            </p>
+
+            <div class="showcase-stage showcase-stage-submitted">
+              <div class="showcase-stage-media">
+                <img
+                  class="showcase-image"
+                  src="/landing-preview-next-step.png"
+                  alt="Questioner collapsed into a compact completion state with a Look at answers button."
+                  width="980"
+                  height="180"
+                  loading="lazy"
+                />
+              </div>
+
+              <p class="showcase-caption">
+                Submit, collapse, and keep the thread clean.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section class="description-section">
+          <p class="page-description">
+            Questioner makes interactive planning simple and free for everyone. <strong>Give ChatGPT the tool it was missing</strong> to ask focused questions, one step at a time. Tap an answer, add your own when needed, and move on. Works seamlessly in light and dark mode.
+          </p>
+
+          <div class="bento-grid">
+            <article class="bento-card">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="bento-content">
+                <h3>Stateless & tracking-free</h3>
+                <p>No analytics, cookies, profiling, or databases. We only keep limited operational logs.</p>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <div class="bento-content">
+                <h3>Built with Codex + GPT-5.4</h3>
+                <p>Designed and engineered using OpenAI's latest foundational models.</p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card-wide">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="bento-content">
+                <h3>The first free, open-source ChatGPT app</h3>
+                <p>
+                  Built for the community. Completely free to use and modify for your own workflows.
+                  <a href="/datacatalog/first-free-chatgpt-app" class="cite-link" aria-label="Citation 1">1</a>
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="information-heading">
+          <h2 id="information-heading" class="section-heading">Information</h2>
+
+          <div class="info-card">
+            <div class="info-row">
+              <div class="info-label">Category</div>
+              <div class="info-value">Productivity</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Capabilities</div>
+              <div class="info-value">Interactive, Writes</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Price</div>
+              <div class="info-value">Free</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Tracking</div>
+              <div class="info-value">Stateless, no analytics, no cookies, no profiling, no personal data stored</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Website</div>
+              <div class="info-value">
+                <a class="info-link" href="https://questioner.dev">questioner.dev</a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Source Code</div>
+              <div class="info-value">
+                <a class="info-link" href="https://github.com/aretecode/questioner">GitHub</a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Version</div>
+              <div class="info-value">v1.0.0</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Privacy Policy</div>
+              <div class="info-value">
+                <a class="info-link" href="/privacy-policy">Read policy</a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Terms of Use</div>
+              <div class="info-value">
+                <a class="info-link" href="/terms-of-use">Read terms</a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Open Source</div>
+              <div class="info-value">
+                <a class="info-link" href="/open-source">Credits and thanks</a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Support</div>
+              <div class="info-value">
+                <a class="info-link" href="mailto:questionnaireappdev@gmail.com">questionnaireappdev@gmail.com</a>
+                <span aria-hidden="true"> · </span>
+                <a class="info-link" href="https://github.com/aretecode/questioner/issues">GitHub Issues</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

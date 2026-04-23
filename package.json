@@ -1,0 +1,90 @@
+{
+  "name": "questioner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ask structured questions in ChatGPT.",
+  "license": "MIT",
+  "homepage": "https://questioner.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aretecode/questioner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aretecode/questioner/issues",
+    "email": "questionnaireappdev@gmail.com"
+  },
+  "keywords": [
+    "chatgpt",
+    "openai-apps-sdk",
+    "mcp",
+    "questionnaire",
+    "structured-input",
+    "bun"
+  ],
+  "reactDoctor": {
+    "ignore": {
+      "rules": [
+        "react/no-danger"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "bun run build:widget",
+    "build:widget": "vite build --config vite.widget.config.ts",
+    "build:widget:watch": "vite build --watch --config vite.widget.config.ts",
+    "preview:widget": "bun run build:widget && bun debug/generate-preview.ts",
+    "preview:widget:delayed": "bun run build:widget && bun debug/generate-preview.ts --delayed-globals",
+    "dev": "bun run build:widget && bun --watch server.ts",
+    "start": "bun run build:widget && bun server.ts",
+    "start:built": "bun server.ts",
+    "format": "bunx --bun @biomejs/biome format --write .",
+    "lint": "bun run lint:biome && bun run lint:oxlint",
+    "lint:biome": "bunx --bun @biomejs/biome check .",
+    "lint:biome:fix": "bunx --bun @biomejs/biome check --write .",
+    "lint:oxlint": "bunx --bun oxlint --config .oxlintrc.json --tsconfig tsconfig.json --type-aware --import-plugin --react-plugin --react-perf-plugin --jsx-a11y-plugin --promise-plugin --node-plugin --vitest-plugin .",
+    "lint:oxlint:fix": "bunx --bun oxlint --config .oxlintrc.json --tsconfig tsconfig.json --type-aware --import-plugin --react-plugin --react-perf-plugin --jsx-a11y-plugin --promise-plugin --node-plugin --vitest-plugin --fix .",
+    "typecheck": "bun run build:widget && bunx tsgo --noEmit --pretty false -p tsconfig.typecheck.json",
+    "doctor:react": "bunx --bun react-doctor . --verbose",
+    "doctor:react:diff": "bunx --bun react-doctor . --verbose --diff main",
+    "validate:static": "bun run lint && bun run typecheck",
+    "pretest": "bun run build:widget",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "check": "bun run build:widget && bun run validate:static && bun run test",
+    "generate:og": "bun scripts/generate-og-images.ts"
+  },
+  "dependencies": {
+    "@openai/apps-sdk-ui": "0.2.1",
+    "@modelcontextprotocol/ext-apps": "1.7.0",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260423.1",
+    "react-doctor": "0.0.39",
+    "@biomejs/biome": "2.4.12",
+    "vitest": "4.1.5",
+    "oxlint": "^1.61.0",
+    "oxlint-tsgolint": "^0.21.1",
+    "typescript": "6.0.3",
+    "@types/bun": "^1.3.13",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@tailwindcss/vite": "4.2.4",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@vitejs/plugin-react": "6.0.1",
+    "happy-dom": "20.9.0",
+    "tailwindcss": "4.2.4",
+    "vite": "8.0.10"
+  },
+  "engines": {
+    "bun": ">=1.3.13"
+  },
+  "packageManager": "bun@1.3.13"
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://questioner.dev/</loc>
+    <priority>1.0</priority>
+    <lastmod>2026-04-23</lastmod>
+  </url>
+  <url>
+    <loc>https://questioner.dev/privacy-policy</loc>
+    <priority>0.8</priority>
+    <lastmod>2026-04-23</lastmod>
+  </url>
+  <url>
+    <loc>https://questioner.dev/terms-of-use</loc>
+    <priority>0.8</priority>
+    <lastmod>2026-04-23</lastmod>
+  </url>
+  <url>
+    <loc>https://questioner.dev/open-source</loc>
+    <priority>0.81</priority>
+    <lastmod>2026-04-23</lastmod>
+  </url>
+  <url>
+    <loc>https://questioner.dev/datacatalog/first-free-chatgpt-app</loc>
+    <priority>0.2</priority>
+    <lastmod>2026-04-23</lastmod>
+  </url>
+  <url>
+    <loc>https://questioner.dev/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps.json</loc>
+    <priority>0.01</priority>
+    <lastmod>2026-04-23</lastmod>
+  </url>
+</urlset>

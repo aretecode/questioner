@@ -1,0 +1,6 @@
+display_name: "Bun Runtime Copilot"
+short_description: "Choose the Bun-native command, runtime API, server, test, or build path"
+default_prompt: |
+  Use $use-bun only when Bun is the main runtime or tooling decision. Keep the
+  answer Bun-first, consult the flat local references when helpful, and fetch
+  https://bun.com/llms.txt or https://bun.com/llms-full.txt for exact current docs.
