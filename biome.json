@@ -1,0 +1,62 @@
+{
+  "root": true,
+  "$schema": "https://biomejs.dev/schemas/2.4.12/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "defaultBranch": "main",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "server.ts",
+      "api/**/*.ts",
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "tests/**/*.ts",
+      "tests/**/*.tsx",
+      "debug/**/*.ts",
+      "vite.widget.config.ts",
+      "vitest.config.ts",
+      "package.json",
+      "tsconfig.json",
+      "!src/generated/widget-html.generated.ts",
+      "!node_modules",
+      "!node_modules",
+      "!widget-build",
+      "!.codex"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "formatWithErrors": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "test": "all",
+      "react": "all"
+    },
+    "rules": {
+      "recommended": true,
+      "correctness": {
+        "noUnusedImports": {
+          "level": "info",
+          "fix": "safe",
+          "options": {}
+        },
+        "useExhaustiveDependencies": "info"
+      },
+      "suspicious": {
+        "noConsole": "off"
+      },
+      "style": {
+        "useImportType": "off"
+      }
+    }
+  }
+}

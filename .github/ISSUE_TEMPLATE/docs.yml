@@ -1,0 +1,19 @@
+name: Docs Or Metadata
+description: Report documentation, metadata, or checklist drift.
+title: "[Docs]: "
+labels:
+  - documentation
+body:
+  - type: textarea
+    id: drift
+    attributes:
+      label: What is out of sync?
+      description: Link the doc and describe the behavior or metadata it should match.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected wording or source of truth
+      description: Point to code, tests, screenshots, or release requirements when possible.
+
