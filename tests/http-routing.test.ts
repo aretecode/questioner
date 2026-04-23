@@ -102,6 +102,21 @@ describe("http routing helpers", () => {
     );
   });
 
+  it("serves the OpenAI Apps domain verification challenge", async () => {
+    const challengeResponse = expectResponse(
+      createPublicAssetResponse("/.well-known/openai-apps-challenge"),
+      "OpenAI Apps challenge",
+    );
+
+    expect(challengeResponse.status).toBe(200);
+    expect(challengeResponse.headers.get("content-type")).toContain(
+      "text/plain",
+    );
+    expect((await challengeResponse.text()).trim()).toBe(
+      "dnNitgC16kaI2CFRk-X-lrklfjGObHqQ9Gol0vCLj-I",
+    );
+  });
+
   it("does not serve OAuth well-known metadata for the auth-free app", () => {
     const authorizationServerResponse = createPublicAssetResponse(
       "/.well-known/oauth-authorization-server",

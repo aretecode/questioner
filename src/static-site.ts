@@ -131,6 +131,13 @@ const PUBLIC_ROUTES = new Map([
     },
   ],
   [
+    "/.well-known/openai-apps-challenge",
+    {
+      filePath: join(publicDir, ".well-known", "openai-apps-challenge"),
+      contentType: "text/plain; charset=utf-8",
+    },
+  ],
+  [
     "/robots.txt",
     {
       filePath: join(publicDir, "robots.txt"),
