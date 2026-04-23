@@ -73,7 +73,7 @@ After the app is connected:
 4. Confirm the widget renders inline.
 5. Confirm:
    - previous and next navigation works
-   - `(i)` opens a tooltip
+   - the info icon opens a tooltip
    - the final submit continues the conversation naturally
 
 ## 5. Local inspector

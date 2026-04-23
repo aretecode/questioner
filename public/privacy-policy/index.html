@@ -31,7 +31,6 @@
     />
     <meta name="twitter:image" content="https://questioner.dev/og/questioner-privacy-policy-og.png" />
     <meta name="theme-color" content="#171717" />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
     <link rel="icon" type="image/svg+xml" href="/questioner-logo.svg" />
     <link rel="apple-touch-icon" href="/questioner-logo-156.png" />
     <link rel="stylesheet" href="/site.css" />
@@ -87,15 +86,20 @@
         <h2>Short version</h2>
         <p>
           Questioner does not use analytics, does not create user accounts, does not sell
-          personal data, and does not keep a separate database of user Questioner answers.
+          personal data, and does not keep a separate answer database for user Questioner answers.
         </p>
 
         <h2>What we collect</h2>
         <ul>
           <li>
-            We do not collect, store, or retain your Questioner answers. Questions,
-            selected options, and optional custom text are processed statelessly to
-            return the result to ChatGPT.
+            The Questioner app server does not keep a separate answer database.
+            Questions, selected options, and optional custom text are processed
+            statelessly to return the result to ChatGPT.
+          </li>
+          <li>
+            Draft answers may be temporarily preserved by the ChatGPT app/widget host
+            for in-session UI restoration and state persistence. The Questioner server
+            does not use that widget state as a separate answer store.
           </li>
           <li>
             Limited operational logs needed to run and debug the service, including timestamps,
@@ -130,14 +134,16 @@
           We do not sell personal data, do not run analytics, and do not use data for advertising.
           Information may pass through OpenAI as the platform provider and Vercel as the hosting
           provider solely so the service can operate, or when disclosure is required by law.
+          Final conversation handling is governed by ChatGPT and OpenAI product behavior.
         </p>
 
         <h2>Retention</h2>
         <p>
           We do not maintain a separate long-term storage system for questionnaire answers or
-          user profiles. Any conversation content is handled within ChatGPT according to OpenAI&apos;s
-          product policies. Limited technical logs may be retained by our hosting provider for a
-          period of time for security and reliability.
+          user profiles. Draft widget state may exist temporarily in the ChatGPT app/widget host
+          for session restoration. Any final conversation content is handled within ChatGPT
+          according to OpenAI&apos;s product behavior and policies. Limited technical logs may be
+          retained by our hosting provider for a period of time for security and reliability.
         </p>
 
         <h2>Your choices</h2>
@@ -157,7 +163,7 @@
         <p>
           Support and privacy inquiries:
           <a href="mailto:questionnaireappdev@gmail.com">questionnaireappdev@gmail.com</a>
-          or <a href="https://github.com/aretecode/questioner/issues">GitHub Issues</a>
+          or <a href="https://github.com/aretecode/questioner/issues">GitHub Issues</a> for general, non-sensitive reports
         </p>
       </article>
     </main>

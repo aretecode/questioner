@@ -258,6 +258,16 @@ export async function writeWebResponseToNode(res, response) {
   res.end(body);
 }
 
+export function writeHeadResponseToNode(res, response) {
+  res.statusCode = response.status;
+
+  for (const [headerName, headerValue] of response.headers.entries()) {
+    res.setHeader(headerName, headerValue);
+  }
+
+  res.end();
+}
+
 export async function handleMcpNodeRequest(
   req,
   res,
@@ -419,10 +429,15 @@ export async function routeNodeRequest(req, res, { env = process.env } = {}) {
     return;
   }
 
-  if ((req.method ?? "GET") === "GET") {
+  if ((req.method ?? "GET") === "GET" || req.method === "HEAD") {
     const publicAssetResponse = createPublicAssetResponse(requestUrl.pathname);
 
     if (publicAssetResponse) {
+      if (req.method === "HEAD") {
+        writeHeadResponseToNode(res, publicAssetResponse);
+        return;
+      }
+
       await writeWebResponseToNode(res, publicAssetResponse);
       return;
     }

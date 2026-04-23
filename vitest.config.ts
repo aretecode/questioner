@@ -6,5 +6,6 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
     environmentMatchGlobs: [["tests/widget.test.tsx", "happy-dom"]],
+    setupFiles: ["tests/setup.ts"],
   },
 });

@@ -53,6 +53,7 @@ function createQuestionnaireInput(overrides = {}) {
           {
             id: "one_month",
             label: "1 month",
+            description: "Optimized for a complete first pass.",
           },
         ],
       },

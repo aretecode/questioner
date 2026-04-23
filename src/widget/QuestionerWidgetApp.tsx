@@ -1,7 +1,11 @@
 import { Alert } from "@openai/apps-sdk-ui/components/Alert";
 import { AppsSDKUIProvider } from "@openai/apps-sdk-ui/components/AppsSDKUIProvider";
 import { Button } from "@openai/apps-sdk-ui/components/Button";
-import { ArrowLeftSm, ArrowRightSm } from "@openai/apps-sdk-ui/components/Icon";
+import {
+  ArrowLeftSm,
+  ArrowRightSm,
+  Info,
+} from "@openai/apps-sdk-ui/components/Icon";
 import { LoadingIndicator } from "@openai/apps-sdk-ui/components/Indicator";
 import { Tooltip } from "@openai/apps-sdk-ui/components/Tooltip";
 import { AnimateLayout } from "@openai/apps-sdk-ui/components/Transition";
@@ -417,16 +421,28 @@ function SubmittedPanel({ submission, reviewOpen, onToggleReview }) {
                 </span>
               </div>
             </div>
-            <Button
-              color="secondary"
-              variant="soft"
-              size="lg"
-              className={`${SECONDARY_PILL_BUTTON_CLASS} min-h-[72px] px-10 text-[18px] font-medium`}
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-transparent px-0 py-1 text-[18px] font-medium leading-7 text-secondary transition-colors duration-150 hover:text-primary focus-visible:text-primary focus-visible:outline-none sm:self-auto"
               onClick={onToggleReview}
               data-testid="questionnaire-show-answers"
             >
-              Look at answers
-            </Button>
+              <span>Look at answers</span>
+              <svg
+                aria-hidden="true"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M5 7.5 10 12.5 15 7.5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.8"
+                />
+              </svg>
+            </button>
           </div>
         )}
       </AnimateLayout>
@@ -449,7 +465,7 @@ function OptionRow({
   return (
     <div
       className={[
-        "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[28px] border px-5 py-1 transition-[border-color,background-color,box-shadow] duration-150",
+        "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[24px] border px-4 transition-[border-color,background-color,box-shadow] duration-150 sm:gap-4 sm:rounded-[28px] sm:px-5 sm:py-1",
         selected
           ? "border-primary-surface bg-primary-surface"
           : "border-transparent bg-transparent hover:border-secondary-soft-alt hover:bg-surface-secondary",
@@ -459,7 +475,7 @@ function OptionRow({
     >
       <button
         type="button"
-        className="flex min-w-0 items-center gap-4 bg-transparent py-4 text-left"
+        className="flex min-w-0 items-center gap-3 bg-transparent py-3 text-left sm:gap-4 sm:py-4"
         onClick={onSelect}
         data-testid={`option-button-${question.id}-${option.id}`}
       >
@@ -494,7 +510,7 @@ function OptionRow({
               }}
               data-testid={`tooltip-button-${question.id}-${option.id}`}
             >
-              (i)
+              <Info aria-hidden="true" className="h-5 w-5" />
             </button>
           </Tooltip.Trigger>
           <Tooltip.Content
@@ -528,7 +544,7 @@ function CustomAnswerRow({
   return (
     <label
       className={[
-        "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-[28px] border px-5 transition-[border-color,background-color,box-shadow] duration-150",
+        "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-[24px] border px-4 transition-[border-color,background-color,box-shadow] duration-150 sm:gap-4 sm:rounded-[28px] sm:px-5",
         isActive
           ? "border-primary-surface bg-primary-surface"
           : "border-transparent bg-transparent hover:border-secondary-soft-alt hover:bg-surface-secondary",
@@ -568,7 +584,7 @@ function CustomAnswerRow({
           placeholder={question.customLabel}
           aria-label={question.customPlaceholder}
           className={[
-            "w-full border-0 bg-transparent py-5 pr-2 text-[16px] font-semibold leading-7 outline-none",
+            "w-full border-0 bg-transparent py-4 pr-2 text-[16px] font-semibold leading-7 outline-none sm:py-5",
             hasValue || isFocused ? "text-primary" : "text-secondary",
             "placeholder:text-secondary",
           ].join(" ")}
@@ -576,6 +592,61 @@ function CustomAnswerRow({
         />
       </div>
     </label>
+  );
+}
+
+function QuestionNavigationControls({
+  currentQuestionIndex,
+  questionCount,
+  canAdvanceToNextStep,
+  onPrevious,
+  onNextStep,
+  className = "",
+  previousTestId = "questionnaire-previous",
+  progressTestId = "questionnaire-progress",
+  nextTestId = "questionnaire-next",
+}) {
+  return (
+    <div className={className}>
+      <Button
+        color="secondary"
+        variant="soft"
+        size="sm"
+        className={[
+          "h-10 w-10 rounded-full border-0 bg-transparent p-0 shadow-none sm:h-11 sm:w-11",
+          currentQuestionIndex === 0
+            ? "text-tertiary"
+            : "text-primary hover:text-primary-soft",
+        ].join(" ")}
+        disabled={currentQuestionIndex === 0}
+        onClick={onPrevious}
+        data-testid={previousTestId}
+      >
+        <ArrowLeftSm className="h-4 w-4" />
+      </Button>
+      <span
+        className="min-w-[52px] text-center text-[15px] font-medium"
+        data-testid={progressTestId}
+      >
+        {currentQuestionIndex + 1} of {questionCount}
+      </span>
+      <Button
+        color="secondary"
+        variant="soft"
+        size="sm"
+        className={[
+          "h-10 w-10 rounded-full border-0 bg-transparent p-0 shadow-none sm:h-11 sm:w-11",
+          !canAdvanceToNextStep
+            ? "text-tertiary"
+            : "text-primary hover:text-primary-soft",
+        ].join(" ")}
+        disabled={!canAdvanceToNextStep}
+        onClick={onNextStep}
+        data-testid={nextTestId}
+      >
+        <ArrowRightSm className="h-4 w-4" />
+      </Button>
+    </div>
   );
 }
 
@@ -621,7 +692,7 @@ function QuestionerPanel({
   return (
     <div className={PANEL_FRAME_CLASS} data-testid="questionnaire-shell">
       <div className="flex min-h-[320px] flex-col">
-        <div className="flex flex-col gap-4 px-5 pb-3 pt-6 sm:flex-row sm:items-start sm:justify-between sm:px-8 sm:pt-7">
+        <div className="flex flex-col gap-3 px-5 pb-2 pt-5 sm:flex-row sm:items-start sm:justify-between sm:px-8 sm:pb-3 sm:pt-7">
           <div className="min-w-0 flex-1">
             <h1
               className="m-0 text-[18px] font-semibold leading-[1.35] tracking-[-0.01em] text-primary sm:text-[19px]"
@@ -630,48 +701,16 @@ function QuestionerPanel({
               {currentQuestion.prompt}
             </h1>
           </div>
-          <div className="flex items-center justify-end gap-2 text-secondary">
-            <Button
-              color="secondary"
-              variant="soft"
-              size="sm"
-              className={[
-                "h-11 w-11 rounded-full border-0 bg-transparent p-0 shadow-none",
-                currentQuestionIndex === 0
-                  ? "text-tertiary"
-                  : "text-primary hover:text-primary-soft",
-              ].join(" ")}
-              disabled={currentQuestionIndex === 0}
-              onClick={onPrevious}
-              data-testid="questionnaire-previous"
-            >
-              <ArrowLeftSm className="h-4 w-4" />
-            </Button>
-            <span
-              className="min-w-[52px] text-center text-[15px] font-medium"
-              data-testid="questionnaire-progress"
-            >
-              {currentQuestionIndex + 1} of {questionnaire.questions.length}
-            </span>
-            <Button
-              color="secondary"
-              variant="soft"
-              size="sm"
-              className={[
-                "h-11 w-11 rounded-full border-0 bg-transparent p-0 shadow-none",
-                !canAdvanceToNextStep
-                  ? "text-tertiary"
-                  : "text-primary hover:text-primary-soft",
-              ].join(" ")}
-              disabled={!canAdvanceToNextStep}
-              onClick={onNextStep}
-              data-testid="questionnaire-next"
-            >
-              <ArrowRightSm className="h-4 w-4" />
-            </Button>
-          </div>
+          <QuestionNavigationControls
+            currentQuestionIndex={currentQuestionIndex}
+            questionCount={questionnaire.questions.length}
+            canAdvanceToNextStep={canAdvanceToNextStep}
+            onPrevious={onPrevious}
+            onNextStep={onNextStep}
+            className="hidden items-center justify-end gap-2 text-secondary sm:flex"
+          />
         </div>
-        <div className="space-y-4 px-5 pb-5 pt-2 sm:px-8 sm:pb-6">
+        <div className="space-y-2 px-5 pb-3 pt-1 sm:space-y-4 sm:px-8 sm:pb-6 sm:pt-2">
           {currentQuestion.options.map((option, optionIndex) => (
             <OptionRow
               key={option.id}
@@ -710,7 +749,7 @@ function QuestionerPanel({
             />
           </div>
         ) : null}
-        <div className="mt-auto flex flex-col gap-3 px-5 pb-6 pt-2 sm:flex-row sm:items-center sm:justify-end sm:px-8 sm:pb-7">
+        <div className="mt-auto flex flex-col gap-2 px-5 pb-4 pt-1 sm:flex-row sm:items-center sm:justify-end sm:gap-3 sm:px-8 sm:pb-7 sm:pt-2">
           <Button
             color="secondary"
             variant="soft"
@@ -743,6 +782,17 @@ function QuestionerPanel({
             </Button>
           ) : null}
         </div>
+        <QuestionNavigationControls
+          currentQuestionIndex={currentQuestionIndex}
+          questionCount={questionnaire.questions.length}
+          canAdvanceToNextStep={canAdvanceToNextStep}
+          onPrevious={onPrevious}
+          onNextStep={onNextStep}
+          className="flex items-center justify-center gap-3 px-5 pb-5 text-secondary sm:hidden"
+          previousTestId="questionnaire-mobile-previous"
+          progressTestId="questionnaire-mobile-progress"
+          nextTestId="questionnaire-mobile-next"
+        />
       </div>
     </div>
   );

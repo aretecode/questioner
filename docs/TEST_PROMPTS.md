@@ -36,6 +36,6 @@ Expected behavior:
 
 - the model chooses `present_questionnaire` only when structured choices make sense
 - the widget shows one visible question at a time
-- option-level descriptions appear behind the `(i)` tooltip
+- option-level descriptions appear behind the info icon tooltip
 - custom answers work through the final row when enabled
 - negative prompts do not trigger the app

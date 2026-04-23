@@ -4,6 +4,24 @@
   "private": true,
   "type": "module",
   "description": "Ask structured questions in ChatGPT.",
+  "license": "MIT",
+  "homepage": "https://questioner.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aretecode/questioner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aretecode/questioner/issues",
+    "email": "questionnaireappdev@gmail.com"
+  },
+  "keywords": [
+    "chatgpt",
+    "openai-apps-sdk",
+    "mcp",
+    "questionnaire",
+    "structured-input",
+    "bun"
+  ],
   "reactDoctor": {
     "ignore": {
       "rules": [
@@ -37,7 +55,6 @@
     "generate:og": "bun scripts/generate-og-images.ts"
   },
   "dependencies": {
-    "vitest": "4.1.5",
     "@openai/apps-sdk-ui": "0.2.1",
     "@modelcontextprotocol/ext-apps": "1.7.0",
     "@modelcontextprotocol/sdk": "1.29.0",
@@ -49,6 +66,7 @@
     "@typescript/native-preview": "7.0.0-dev.20260422.1",
     "react-doctor": "0.0.37",
     "@biomejs/biome": "2.4.12",
+    "vitest": "4.1.5",
     "oxlint": "^1.61.0",
     "oxlint-tsgolint": "^0.21.1",
     "typescript": "6.0.3",

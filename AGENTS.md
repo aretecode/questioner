@@ -26,6 +26,14 @@ Add new descriptive copy or decorative UI only when explicitly requested or when
 - Keep `structuredContent` concise and move widget-only render data into `_meta.questionnaire`.
 - Do not write draft answers into model-visible context during normal interaction.
 
+## Docs maintenance
+- If behavior changes, update the relevant docs in the same change.
+- Keep README, walkthrough docs, prompt matrix, test prompts, submission docs, metadata docs, and release/checklist docs synchronized with actual behavior.
+- If widget behavior changes, update screenshots, screenshot docs, review checklists, and submission materials as needed.
+- Do not change website marketing copy unless explicitly requested.
+- Keep legal/support docs aligned with actual data handling, stateless server behavior, widget-state persistence, and support surfaces.
+- Keep support references synchronized: preserve the existing support email and add or remove GitHub Issues only when the actual support process changes.
+
 ## Commands
 - Install: `bun install`
 - Test: `bun run test`

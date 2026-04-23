@@ -219,6 +219,7 @@ The widget calls this tool with the questionnaire token plus the final answer se
 - [docs/DEPLOY.md](docs/DEPLOY.md)
 - [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md)
 - [docs/TEST_PROMPTS.md](docs/TEST_PROMPTS.md)
+- [docs/SEO_AUDIT.md](docs/SEO_AUDIT.md)
 - [DESIGN.md](DESIGN.md)
 - [docs/walkthrough/README.md](docs/walkthrough/README.md)
 - [docs/meta/README.md](docs/meta/README.md)
@@ -229,6 +230,8 @@ The widget calls this tool with the questionnaire token plus the final answer se
 - Landing page: `https://questioner.dev/`
 - Privacy policy: `https://questioner.dev/privacy-policy`
 - Terms of use: `https://questioner.dev/terms-of-use`
+- General bugs and non-sensitive support: `https://github.com/aretecode/questioner/issues`
+- Sensitive security reports: `questionnaireappdev@gmail.com`
 
 ## Submission bundle
 

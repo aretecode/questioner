@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sensitive security report
+    url: mailto:questionnaireappdev@gmail.com
+    about: Do not file sensitive vulnerabilities publicly. Email the security contact instead.
+

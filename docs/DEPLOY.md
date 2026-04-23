@@ -107,7 +107,7 @@ You should get an MCP transport response, not a TLS or routing failure.
 
 - Stable public HTTPS endpoint
 - Valid TLS certificate
-- Static HTML/CSS for `/`, `/privacy-policy`, `/terms-of-use`, and `/robots.txt`
+- Static HTML/CSS for `/`, `/privacy-policy`, `/terms-of-use`, `/open-source`, `/robots.txt`, and `/sitemap.xml`
 - No OAuth `.well-known` metadata is published for this no-auth app
 - Vercel production deployment without auth wall or protection in front of `/mcp`
 - Access logs or `vercel logs` for debugging tool calls

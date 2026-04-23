@@ -34,6 +34,7 @@ Questioner lets ChatGPT ask structured questions one at a time, capture optional
 ## Public support and policy links
 
 - Support: `mailto:questionnaireappdev@gmail.com`
+- General bugs and non-sensitive support: `https://github.com/aretecode/questioner/issues`
 - Privacy policy: `https://questioner.dev/privacy-policy`
 - Terms of use: `https://questioner.dev/terms-of-use`
 
@@ -51,7 +52,7 @@ Questioner lets ChatGPT ask structured questions one at a time, capture optional
 - No auth wall on the MCP endpoint
 - No database-backed answer store
 - Stateless submission validation through a signed questionnaire token
-- Strict noindex and security headers on public routes
+- Public landing and legal pages are indexable; widget-only, MCP, health, and non-public app surfaces stay noindexed
 
 ## Notes for submission
 
@@ -59,3 +60,4 @@ Questioner lets ChatGPT ask structured questions one at a time, capture optional
 - Keep the uploaded dashboard icon aligned with the hosted SVG logo, with the 156px PNG only as the fallback asset.
 - Use the screenshot bundle from `docs/meta/` for the review upload.
 - Use the landing page root URL when reviewers ask for the app home page.
+- Keep support metadata aligned with both the existing email address and GitHub Issues for general non-sensitive reports.

@@ -55,7 +55,7 @@ Expected confirmation behavior:
 Expected widget surface:
 
 - Inline questionnaire card.
-- `(i)` tooltip control appears on the described option.
+- Info icon tooltip control appears on the described option.
 - Tooltip opens and closes without changing the selected answer.
 
 ## 3. Custom answer coverage
@@ -83,8 +83,8 @@ Expected confirmation behavior:
 Expected widget surface:
 
 - Inline questionnaire card.
-- One option row can reveal a custom text input.
-- Custom input is only shown after the custom choice is selected.
+- The final row is a direct inline custom text input when custom answers are enabled.
+- Focusing or typing in that row selects the custom answer path.
 
 ## 4. Paged flow coverage
 

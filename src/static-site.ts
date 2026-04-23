@@ -4,6 +4,15 @@ import { fileURLToPath } from "node:url";
 const currentDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = dirname(currentDir);
 const publicDir = join(repoRoot, "public");
+const firstFreeChatgptAppCatalogDir = join(
+  publicDir,
+  "datacatalog",
+  "first-free-chatgpt-app",
+);
+const firstFreeChatgptAppArtifactDir = join(
+  firstFreeChatgptAppCatalogDir,
+  "artifacts",
+);
 
 const PUBLIC_ROUTES = new Map([
   [
@@ -31,6 +40,113 @@ const PUBLIC_ROUTES = new Map([
     "/open-source",
     {
       filePath: join(publicDir, "open-source", "index.html"),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app",
+    {
+      filePath: join(firstFreeChatgptAppCatalogDir, "index.html"),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-chatgpt-apps-directory.raw.html",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-chatgpt-apps-directory.raw.html",
+      ),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-chatgpt-apps-lifestyle.raw.html",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-chatgpt-apps-lifestyle.raw.html",
+      ),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-chatgpt-apps-productivity.raw.html",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-chatgpt-apps-productivity.raw.html",
+      ),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-marketplace-snapshot.normalized-summary.json",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-marketplace-snapshot.normalized-summary.json",
+      ),
+      contentType: "application/json; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps-directory.embedded-react-router-stream.json",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-wayback-chatgpt-apps-directory.embedded-react-router-stream.json",
+      ),
+      contentType: "application/json; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps-directory.raw.html",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-wayback-chatgpt-apps-directory.raw.html",
+      ),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps-lifestyle.archive-status.json",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-wayback-chatgpt-apps-lifestyle.archive-status.json",
+      ),
+      contentType: "application/json; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps-lifestyle.raw.html",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-wayback-chatgpt-apps-lifestyle.raw.html",
+      ),
+      contentType: "text/html; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps-productivity.embedded-react-router-stream.json",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-wayback-chatgpt-apps-productivity.embedded-react-router-stream.json",
+      ),
+      contentType: "application/json; charset=utf-8",
+    },
+  ],
+  [
+    "/datacatalog/first-free-chatgpt-app/artifacts/2026-04-23-wayback-chatgpt-apps-productivity.raw.html",
+    {
+      filePath: join(
+        firstFreeChatgptAppArtifactDir,
+        "2026-04-23-wayback-chatgpt-apps-productivity.raw.html",
+      ),
       contentType: "text/html; charset=utf-8",
     },
   ],
@@ -109,6 +225,13 @@ const PUBLIC_ROUTES = new Map([
     {
       filePath: join(publicDir, "robots.txt"),
       contentType: "text/plain; charset=utf-8",
+    },
+  ],
+  [
+    "/sitemap.xml",
+    {
+      filePath: join(publicDir, "sitemap.xml"),
+      contentType: "application/xml; charset=utf-8",
     },
   ],
 ]);

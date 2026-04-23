@@ -1,0 +1,69 @@
+{
+  "claim": "The first free, open-source ChatGPT app",
+  "auditVersion": "v1",
+  "snapshotDate": "2026-04-23",
+  "snapshotWindowUtc": "2026-04-23T03:05:52Z/2026-04-23T03:06:23Z",
+  "lastUpdated": "2026-04-23",
+  "primarySources": [
+    "https://chatgpt.com/apps",
+    "https://chatgpt.com/apps?category=lifestyle",
+    "https://chatgpt.com/apps?category=productivity"
+  ],
+  "webArchiveSources": [
+    "https://web.archive.org/web/20260423030552/https://chatgpt.com/apps",
+    "https://web.archive.org/web/20260423030558/https://chatgpt.com/apps?category=lifestyle&__cf_chl_rt_tk=aQgID9YRQnm9J7TfnpBGTqO7WW45tDEOCK3unl7P3Hc-1776913558-1.0.1.1-oxrzCrXUnFd7OSZBWasdLtT3uQN00p4T25glyS_xLEY",
+    "https://web.archive.org/web/20260423030623/https://chatgpt.com/apps?category=productivity"
+  ],
+  "supportingAnalysis": [
+    "https://chatgpt.com/s/t_69e97a8b51888191ae793d55d63211d6",
+    "https://gemini.google.com/share/8581740433cb"
+  ],
+  "artifacts": {
+    "liveFetchResponses": [
+      "2026-04-23-chatgpt-apps-directory.raw.html",
+      "2026-04-23-chatgpt-apps-lifestyle.raw.html",
+      "2026-04-23-chatgpt-apps-productivity.raw.html"
+    ],
+    "waybackRawHtml": [
+      "2026-04-23-wayback-chatgpt-apps-directory.raw.html",
+      "2026-04-23-wayback-chatgpt-apps-lifestyle.raw.html",
+      "2026-04-23-wayback-chatgpt-apps-productivity.raw.html"
+    ],
+    "embeddedPayloads": {
+      "directory": {
+        "payloadCount": 2,
+        "file": "2026-04-23-wayback-chatgpt-apps-directory.embedded-react-router-stream.json"
+      },
+      "productivity": {
+        "payloadCount": 2,
+        "file": "2026-04-23-wayback-chatgpt-apps-productivity.embedded-react-router-stream.json"
+      }
+    },
+    "archiveStatus": "2026-04-23-wayback-chatgpt-apps-lifestyle.archive-status.json"
+  },
+  "extractedMarketplaceEntriesObservedInArchivedDirectoryPayload": [
+    {
+      "name": "Canva",
+      "title": "Create with Canva",
+      "subtitle": "Make designs and flyers",
+      "appId": "connector_68df33b1a2d081918778431a9cfca8ba"
+    },
+    {
+      "name": "Adobe Photoshop",
+      "title": "Edit with Photoshop",
+      "subtitle": "Edit and enhance images",
+      "appId": "connector_69312da8e4dc81919370cb86fd172b6c"
+    },
+    {
+      "name": "Zillow",
+      "title": "Find homes with Zillow",
+      "subtitle": "Browse homes to rent or buy",
+      "appId": "connector_68d579f7b0948191a7da3124a3b560f7"
+    }
+  ],
+  "methodology": "Reviewed public ChatGPT Apps directory snapshots and linked supporting analyses. Free meant no user-facing purchase requirement found in the public listing or linked app flow at snapshot time. Open source meant the app had a public source repository or source-available project materials linked for review. The audit is tied to the snapshot date and directory state.",
+  "notes": [
+    "The ChatGPT Apps directory can evolve after the snapshot window.",
+    "Live fetch responses were preserved separately from archived marketplace HTML because direct fetches may be challenge-limited."
+  ]
+}

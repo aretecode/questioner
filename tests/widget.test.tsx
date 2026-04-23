@@ -62,6 +62,7 @@ function createQuestionnaireInput(revision) {
           {
             id: "one_month",
             label: "1 month",
+            description: "A more complete first-pass plan.",
           },
         ],
       },
@@ -188,6 +189,37 @@ describe("questionnaire widget", () => {
     ).toHaveAttribute("data-selected", "true");
   });
 
+  it("keeps mobile progress controls below the action row", async () => {
+    const presentation = buildPresentQuestionnaireResult(
+      createQuestionnaireInput("v1-mobile-layout"),
+      { secret: SECRET },
+    );
+    const runtime = createRuntimeStub({ initialToolResult: presentation });
+
+    render(
+      <QuestionerWidgetApp
+        runtime={runtime}
+        initialToolResult={presentation}
+        hostWindow={window}
+      />,
+    );
+
+    const actionRow = screen.getByTestId("questionnaire-dismiss").parentElement;
+    const mobileProgress = screen.getByTestId("questionnaire-mobile-progress");
+    const optionRow = screen.getByTestId(
+      "option-row-core_deliverable-core_importer",
+    );
+
+    expect(actionRow?.nextElementSibling).toContainElement(mobileProgress);
+    expect(mobileProgress).toHaveTextContent("1 of 2");
+    expect(screen.getByTestId("questionnaire-mobile-previous")).toHaveClass(
+      "h-10",
+    );
+    expect(screen.getByTestId("questionnaire-mobile-next")).toHaveClass("h-10");
+    expect(optionRow).toHaveClass("gap-3");
+    expect(optionRow).toHaveClass("sm:gap-4");
+  });
+
   it("reveals the custom input, submits normalized answers, and sends a follow-up prompt", async () => {
     const prepared = prepareQuestionnaire(createQuestionnaireInput("v2"));
     const questionnaireToken = createQuestionnaireToken(
@@ -248,7 +280,15 @@ describe("questionnaire widget", () => {
     );
     expect(screen.queryByTestId("questionnaire-primary")).toBeNull();
 
-    await user.click(screen.getByTestId("questionnaire-show-answers"));
+    const showAnswersButton = screen.getByTestId("questionnaire-show-answers");
+    expect(showAnswersButton).toHaveClass("bg-transparent");
+    expect(showAnswersButton).toHaveClass("text-secondary");
+    expect(showAnswersButton).toHaveClass("hover:text-primary");
+    expect(showAnswersButton).toHaveClass("transition-colors");
+    expect(showAnswersButton).not.toHaveClass("min-h-[72px]");
+    expect(showAnswersButton.querySelector("svg")).toBeInTheDocument();
+
+    await user.click(showAnswersButton);
     expect(screen.getByTestId("questionnaire-review")).toBeInTheDocument();
     expect(
       screen.getByTestId("questionnaire-review-answer-core_deliverable"),
@@ -275,9 +315,15 @@ describe("questionnaire widget", () => {
       />,
     );
 
-    await user.hover(
-      screen.getByTestId("tooltip-button-core_deliverable-core_importer"),
+    const tooltipButton = screen.getByTestId(
+      "tooltip-button-core_deliverable-core_importer",
     );
+
+    expect(tooltipButton).toHaveAccessibleName("About Core importer");
+    expect(tooltipButton).not.toHaveTextContent("(i)");
+    expect(tooltipButton.querySelector("svg")).toBeInTheDocument();
+
+    await user.hover(tooltipButton);
     expect(
       await screen.findByTestId("questionnaire-tooltip"),
     ).toHaveTextContent("Importer only.");

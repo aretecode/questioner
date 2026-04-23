@@ -20,7 +20,9 @@ Use this checklist immediately before submitting Questioner for review in the Op
 - [ ] `QUESTIONER_APP_SECRET` is set in the hosted environment.
 - [ ] `QUESTIONER_APP_DOMAIN=https://questioner.dev` is set in the hosted environment.
 - [ ] CSP is exact and blocks unneeded external domains.
-- [ ] `robots.txt` and noindex headers are intentional and still in place.
+- [ ] `robots.txt` allows public crawling and links to the sitemap.
+- [ ] Public pages intended for discovery have no `noindex` meta tag or `X-Robots-Tag` noindex header.
+- [ ] Widget-only, MCP, health, and other non-public app surfaces remain noindexed.
 - [ ] OAuth `.well-known` metadata is not published for this no-auth app.
 
 ## 3. ChatGPT connection
@@ -38,7 +40,7 @@ Use this checklist immediately before submitting Questioner for review in the Op
 - [ ] The published app name is `Questioner`.
 - [ ] The published description is accurate and concise.
 - [ ] A public privacy policy URL is available.
-- [ ] A current support contact is available.
+- [ ] Current support contacts are available and preserve the existing email address.
 - [ ] A public landing page is available.
 - [ ] Screenshot bundle from `docs/meta/` is current.
 - [ ] Walkthrough notes and prompt matrix are current.

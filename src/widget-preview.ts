@@ -47,6 +47,7 @@ function createPreviewQuestionnaire() {
             {
               id: "one_month",
               label: "1 month",
+              description: "A more complete first-pass plan.",
             },
           ],
         },
